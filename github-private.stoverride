@@ -42,5 +42,5 @@ http:
 # 脚本本体：触发项以同名 name 引用（同一有效配置内闭环）
 script-providers:
   'GitHub Private Repo Auth':
-    url: 'https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/github_auth.js'
+    url: 'https://gitee.com/dawn1095/private-repo-access/raw/main/github_auth.js'
     interval: 86400
