@@ -3,6 +3,7 @@
 
 const STORAGE_KEY = "github_token"; // ctx.storage 中保存 Token 的键
 const PLACEHOLDER_TOKEN = "ghp_你的Token"; // 模块默认值占位符，视为「未配置」
+const UNRESOLVED_TEMPLATE = /^(?:\{\{\{[^{}]+\}\}\}|\$\{args\.[^{}]+\})$/;
 
 /**
  * 归一化 Token：去空白，非字符串 / 空值 / 占位符一律视为未配置。
@@ -13,14 +14,38 @@ function normalizeToken(value) {
   }
 
   const trimmedValue = value.trim();
-  if (!trimmedValue || trimmedValue === PLACEHOLDER_TOKEN) {
+  if (
+    !trimmedValue ||
+    trimmedValue === PLACEHOLDER_TOKEN ||
+    UNRESOLVED_TEMPLATE.test(trimmedValue)
+  ) {
     return "";
   }
 
   return trimmedValue;
 }
 
+function hasAuthorization(headers) {
+  if (!headers) {
+    return false;
+  }
+
+  const existing = typeof headers.get === "function"
+    ? headers.get("Authorization")
+    : Object.keys(headers)
+        .filter((key) => key.toLowerCase() === "authorization")
+        .map((key) => headers[key])
+        .join(",");
+
+  return Boolean(String(existing || "").trim());
+}
+
 export default async function (ctx) {
+  // 请求已带 Authorization 时不重复注入/弹窗，也不覆盖其他认证
+  if (hasAuthorization(ctx.request && ctx.request.headers)) {
+    return {};
+  }
+
   const envToken = normalizeToken(ctx.env.GITHUB_TOKEN);
   const storedToken = normalizeToken(ctx.storage.get(STORAGE_KEY));
 
