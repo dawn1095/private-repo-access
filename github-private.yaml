@@ -25,6 +25,3 @@ scriptings:
       # 只需改写请求头，无需读取请求体
       body_required: false
       timeout: 10
-      env:
-        # 默认占位值：用户未主动填写时不会写入 env，此处仅为键存在时的兜底
-        GITHUB_TOKEN: "ghp_你的Token"
