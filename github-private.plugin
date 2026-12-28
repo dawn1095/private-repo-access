@@ -13,4 +13,4 @@ github_token = input,"",tag=GitHub Token,desc=填写 GitHub Personal Access Toke
 hostname = raw.githubusercontent.com
 
 [Script]
-http-request https://raw\.githubusercontent\.com/.+ script-path=https://gitee.com/dawn1095/private-repo-access/raw/main/github_auth.js, requires-body=false, timeout=10, tag=GitHub Private Repo Auth, argument=[{github_token}]
+http-request https://raw\.githubusercontent\.com/.+ script-path=https://github.com/dawn1095/private-repo-access/raw/main/github_auth.js, requires-body=false, timeout=10, tag=GitHub Private Repo Auth, argument=[{github_token}]

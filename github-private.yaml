@@ -21,7 +21,7 @@ scriptings:
   - http_request:
       name: "GitHub Private Repo Auth"
       match: "^https://raw\\.githubusercontent\\.com/.+"
-      script_url: "https://gitee.com/dawn1095/private-repo-access/raw/main/github_auth_egern.js"
+      script_url: "https://github.com/dawn1095/private-repo-access/raw/main/github_auth_egern.js"
       # 只需改写请求头，无需读取请求体
       body_required: false
       timeout: 10
