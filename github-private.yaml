@@ -1,7 +1,7 @@
 name: "GitHub Private Repo Access"
 description: "自动为 GitHub 私有仓库 Raw 请求添加 Token 认证"
 author: "Dawn1095"
-homepage: "https://github.com/dawn1095/private-repo-access"
+homepage: "https://github.com/felix2n/private-repo-access"
 icon: "https://github.com/fluidicon.png"
 
 # 模块参数：Egern 依据此声明在模块设置页自动生成输入框，填写的值通过 ctx.env.GITHUB_TOKEN 传入脚本
@@ -21,7 +21,7 @@ scriptings:
   - http_request:
       name: "GitHub Private Repo Auth"
       match: "^https://raw\\.githubusercontent\\.com/.+"
-      script_url: "https://github.com/dawn1095/private-repo-access/raw/main/github_auth_egern.js"
+      script_url: "https://github.com/felix2n/private-repo-access/raw/main/github_auth_egern.js"
       # 只需改写请求头，无需读取请求体
       body_required: false
       timeout: 10

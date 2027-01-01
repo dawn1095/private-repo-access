@@ -9,7 +9,7 @@ desc: |-
   $persistentStore，两者皆空则仅弹窗提示、不注入请求头。
   需在 Stash 中安装并完全信任 CA 证书并开启 MitM，否则脚本不会触发。
 author: 'Dawn1095'
-homepage: 'https://github.com/dawn1095/private-repo-access'
+homepage: 'https://github.com/felix2n/private-repo-access'
 icon: 'https://github.com/fluidicon.png'
 category: 'GitHub'
 date: '2026-12-22'
@@ -42,5 +42,5 @@ http:
 # 脚本本体：触发项以同名 name 引用（同一有效配置内闭环）
 script-providers:
   'GitHub Private Repo Auth':
-    url: 'https://github.com/dawn1095/private-repo-access/raw/main/github_auth.js'
+    url: 'https://github.com/felix2n/private-repo-access/raw/main/github_auth.js'
     interval: 86400
