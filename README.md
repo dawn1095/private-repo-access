@@ -15,7 +15,7 @@
 2. 输入插件 URL：
 
 ```
-https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/github-private.plugin
+https://raw.githubusercontent.com/felix2n/private-repo-access/refs/heads/main/github-private.plugin
 ```
 
 3. 在 **插件设置页** 填写 `github_token`
@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/g
 2. 输入模块 URL：
 
 ```
-https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/github-private.sgmodule
+https://raw.githubusercontent.com/felix2n/private-repo-access/refs/heads/main/github-private.sgmodule
 ```
 
 3. 在模块设置中填写 `github_token`
@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/g
 ```yaml
 modules:
   - name: "GitHub Private Repo Access"
-    url: "https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/github-private.yaml"
+    url: "https://raw.githubusercontent.com/felix2n/private-repo-access/refs/heads/main/github-private.yaml"
     enabled: true
 ```
 
@@ -51,7 +51,7 @@ modules:
    `http.script` 触发项 + `script-providers` + `arguments` 参数声明，零 Token，可放心订阅）：
 
 ```
-https://raw.githubusercontent.com/dawn1095/private-repo-access/refs/heads/main/github-private.stoverride
+https://raw.githubusercontent.com/felix2n/private-repo-access/refs/heads/main/github-private.stoverride
 ```
 
 3. 在 **配置 → 覆写** 中打开该覆写详情 → **参数**，填写 **GitHub Token**（需 `repo` 权限，
@@ -112,4 +112,4 @@ http:
 
 ## 作者
 
-[@Dawn1095](https://github.com/dawn1095)
+[@Dawn1095](https://github.com/felix2n)
